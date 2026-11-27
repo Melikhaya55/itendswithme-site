@@ -144,10 +144,9 @@ a { text-underline-offset: 0.18em; }
 .tile p strong { color: var(--ink); font-weight: 600; }
 .tile .cover-art { border-radius: 8px; overflow: hidden; border: 1px solid var(--line); }
 .tile .cover-art img { width: 100%; height: auto; }
-.tile .caption { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
 .tile-author { overflow: hidden; padding: 0; }
 .tile-author .photo { border-bottom: 1px solid var(--line); }
-.tile-author .photo img { width: 100%; height: auto; object-fit: cover; aspect-ratio: 4 / 3; }
+.tile-author .photo img { width: 100%; height: auto; }
 .tile-author .inner { padding: 1.4rem; display: flex; flex-direction: column; gap: 0.75rem; }
 .tile-link { align-self: flex-start; color: var(--gold); font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
 .tile-link:hover { text-decoration: underline; }
@@ -183,7 +182,15 @@ a { text-underline-offset: 0.18em; }
   font-family: var(--mono); font-size: 0.78rem; color: var(--gold); letter-spacing: 0.08em;
 }
 .steps strong { color: var(--ink); font-weight: 600; }
-.steps a, .order-panel a { color: var(--gold); }
+.steps a:not(.btn), .order-panel a:not(.btn) { color: var(--gold); }
+/* the WhatsApp order button is gold-on-gold if the link colour rule wins — keep its text dark in every state */
+.order-panel a.btn,
+.order-panel a.btn:link,
+.order-panel a.btn:visited,
+.order-panel a.btn:hover,
+.order-panel a.btn:focus,
+.order-panel a.btn:focus-visible,
+.order-panel a.btn:active { color: var(--bg); }
 .bank-box { border: 1px dashed rgba(201,162,75,0.4); background: rgba(201,162,75,0.05); border-radius: 10px; padding: 0.6rem 1.1rem; margin-top: 1.4rem; }
 .bank-box summary { list-style: none; display: flex; align-items: center; min-height: 44px; cursor: pointer; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); }
 .bank-box summary::-webkit-details-marker { display: none; }
@@ -280,11 +287,11 @@ a { text-underline-offset: 0.18em; }
   .bento { grid-template-columns: repeat(6, 1fr); gap: 1rem; }
   .tile-book { grid-column: span 4; flex-direction: row; align-items: stretch; }
   .tile-book .text-side { flex: 1.1; display: flex; flex-direction: column; gap: 0.7rem; }
-  .tile-book .cover-art { flex: 0.95; max-width: 16rem; }
+  .tile-book .cover-art { flex: 0.95; max-width: 16rem; align-self: start; }
   .tile-quote { grid-column: span 2; }
   .tile-author { grid-column: span 4; flex-direction: row; }
   .tile-author .photo { flex: 0 0 42%; border-bottom: 0; border-right: 1px solid var(--line); }
-  .tile-author .photo img { aspect-ratio: auto; height: 100%; }
+  .tile-author .photo img { aspect-ratio: auto; height: 100%; object-fit: cover; object-position: 50% 15%; }
   .tile-author .inner { flex: 1; padding: 1.8rem; }
   .tile-launch { grid-column: span 2; }
   .section { padding: 3.4rem 0; }
