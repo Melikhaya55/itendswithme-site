@@ -10,7 +10,7 @@ Static site. No build step, no framework, no external requests (fonts and images
 - assets/css/styles.css — ALL styling. Design tokens (colours, fonts) are at the top in `:root`
 - assets/js/main.js — mobile menu only (~20 lines)
 - assets/img/ — cover, jacket, author photos (webp + jpg), favicon.svg, og-cover.jpg (social share card)
-- assets/fonts/ — Cormorant Garamond, DM Sans, Great Vibes (latin subsets)
+- assets/fonts/ — Plus Jakarta Sans (400/500/600/700) + JetBrains Mono 400 (latin subsets; JetBrains Mono is for badges/labels/numbers only)
 
 ## To change things that move (price, dates, number)
 Search all files for the value and replace — e.g.:
